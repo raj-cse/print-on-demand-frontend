@@ -98,14 +98,14 @@ if(canvasInstance){
     const file = event.target.files?.[0];
     if (file) {
         const uploadImageRef = await imagekit.upload({
-            //@ts-ignore
-            file: file,
-            fileName: file?.name,
-            isPublished: true,
-            useUniqueFileName: false
-        });
+    //@ts-ignore
+    file: file,
+    fileName: file?.name,
+    isPublished: true,
+    useUniqueFileName: false
+}) as { url?: string };
 
-        const uploadedImageUrl = uploadImageRef?.url;
+const uploadedImageUrl = uploadImageRef.url;
         console.log(uploadedImageUrl);
 
         if (uploadedImageUrl) {
